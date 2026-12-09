@@ -422,9 +422,10 @@ function question(){
     if(el>=TIME) answer(null)},100);
 }
 
+function rgAns(it,ans,ok){try{try{if(localStorage.getItem("rg-done-"+G.wk.id)!==null)return;}catch(e){if(G.rk&&G.rk[G.wk.id]!==undefined)return;}rgTrack("rep-g"+G.wk.n+"-"+(it.vid||("q"+(G.i+1)))+"-"+(ans===null?"temps":ok?"ok":"ko"),String(it.q||"").slice(0,120));}catch(e){}}
 function answer(ans){
   if(G.answered) return; G.answered=true; clearInterval(timer);
-  const it=G.wk.items[G.i], ok=ans===it.a; G.res.push(ok); G.ans.push(ans);
+  const it=G.wk.items[G.i], ok=ans===it.a; G.res.push(ok); G.ans.push(ans); rgAns(it,ans,ok);
   document.querySelectorAll("#ch button").forEach(b=>b.disabled=true);
   document.getElementById("qc").insertAdjacentHTML("beforeend",`<div class="stamp ${it.a?'v':'b'}">${it.a?'Vrai':'Bullshit'}</div>`);
   const ed = it.ed && edBy(it.ed);
@@ -459,6 +460,7 @@ function end(){
     ${ok?'':`<div class="rv-y">Ta réponse : ${lab(G.ans[k])}</div>`}
     <p class="rv-x">${esc(it.x)}</p><div class="rv-src">${ed&&/^Revenue Game #\d+$/.test(it.s)?'':'Source : '+esc(it.s)}${ed?`${/^Revenue Game #\d+$/.test(it.s)?'':' · '}<a href="${ed.url||'#newsletter'}" ${ed.url?'target="_blank" rel="noopener"':''}>Revenue Game #${ed.n} →</a>`:''}</div></div>`}).join("");
   rgTrack("partie-terminee",G.wk.label);rgTrack("score-"+sc+"-sur-"+n,G.wk.label);
+  G.rk=G.rk||{};try{const k="rg-done-"+G.wk.id;if(localStorage.getItem(k)===null)localStorage.setItem(k,String(sc));}catch(e){if(G.rk[G.wk.id]===undefined)G.rk[G.wk.id]=sc;}
   document.getElementById("game").innerHTML=`<div class="end">
     <div class="eyebrow">${esc(G.wk.label)} · Ton résultat</div>
     <div class="score">${sc}<small>/${n}</small></div>
