@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="1c7Aru9P7NrD1M9Sg4QBAkBy_C9yT6Q9vFsPziZyuKg" />
-<meta name="description" content="Vrai ou Bullshit, le quiz hebdo sport business de Revenue Game : 15 affirmations tirées de l’actu, 12 secondes chacune, réponses expliquées et sourcées. Gratuit, sans inscription.">
+<meta name="description" content="Vrai ou Bullshit, le quiz hebdo sport business de Revenue Game : 15 affirmations tirées de l’actu, 20 secondes chacune, réponses expliquées et sourcées. Gratuit, sans inscription.">
 <link rel="canonical" href="https://revenuegame.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Revenue Game">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://revenuegame.github.io/">
 <meta property="og:title" content="Vrai ou Bullshit ? Le quiz hebdo du sport business">
-<meta property="og:description" content="15 affirmations sport business de la semaine, 12 secondes chacune. Des vraies, des fausses : sauras-tu faire le tri ?">
-<meta property="og:image" content="https://revenuegame.github.io/og.png">
+<meta property="og:description" content="15 affirmations sport business de la semaine, 20 secondes chacune. Des vraies, des fausses : sauras-tu faire le tri ?">
+<meta property="og:image" content="https://revenuegame.github.io/og-20s.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vrai ou Bullshit ? Le quiz hebdo du sport business, par Revenue Game">
@@ -756,9 +756,9 @@ function end(){
   try{const k="rg-done-"+G.wk.id,v=localStorage.getItem(k);if(v===null){first=true;firstScore=sc;localStorage.setItem(k,String(sc))}else firstScore=+v}
   catch(e){if(G.rk[G.wk.id]===undefined){first=true;G.rk[G.wk.id]=sc}firstScore=G.rk[G.wk.id]}
   if(first)rgTrack("score-g"+G.wk.n+"-"+sc+"-sur-"+n,G.wk.label);
-  const D=crDefiFor(G.wk,n),bits=crBits(),grid=[...bits].map(r=>r==="1"?"🟩":"🟥").join("");
+  const D=crDefiFor(G.wk,n),bits=crBits();
   let me="";try{me=localStorage.getItem("rg-prenom")||""}catch(e){}
-  const txt=nm=>`J’ai fini ${CR_R[l][0]} avec ${G.pts} points sur Vrai ou Bullshit ?, le quiz sport business de la semaine. Tu fais mieux ?\n${grid}\n${crLink(nm)}`;
+  const txt=nm=>`J’ai fini ${CR_R[l][0]} avec ${G.pts} points sur Vrai ou Bullshit ?, le quiz sport business de la semaine. Tu fais mieux ?\n${crLink(nm)}`;
   const cmp=D?(G.pts>D.pts?`Tu bats ${esc(D.n)} de ${G.pts-D.pts} points`:G.pts<D.pts?`${esc(D.n)} garde l’avantage de ${D.pts-G.pts} points`:`Égalité parfaite avec ${esc(D.n)}`):"";
   const row=(lab,g)=>`<div class="cr-cmprow"><span>${lab}</span><div class="cr-share">${[...g].map(r=>`<i class="${r==="1"?"g":"r"}"></i>`).join("")}</div></div>`;
   const nko=G.res.filter(r=>!r).length;
